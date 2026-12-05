@@ -1,0 +1,58 @@
+1. RESPONSABILITATE UNICĂ
+• Definiție:
+  Fiecare microserviciu trebuie să aibă o singură responsabilitate clar definită 
+  și un singur motiv de schimbare.
+
+• Implementare în aplicație:
+  - Ingestie (Captură): Se ocupă exclusiv de preluarea pachetelor de rețea.
+  - Analiză: Procesează și extrage informațiile relevante din trafic.
+  - Gestionare Stări: Menține contextul și starea conexiunilor.
+  - Motor de Regulă: Evaluează traficul conform regulilor de securitate.
+  - Alertare: Emite alerte și înregistrează jurnalele de evenimente.
+  Această separare garantează că modificarea unui modul (ex: 
+  schimbarea regulilor de detectare) nu afectează modulul de captură sau alertare.
+
+
+2. ASCUNDEREA IMPLEMENTĂRII ȘI IZOLAREA
+• Definiție:
+  Microserviciile funcționează ca entități autonome ce își maschează detaliile 
+  interne de implementare, expunând doar contracte (interfețe/evenimente) 
+  bine definite și rulând în medii virtualizate/izolate.
+
+• Implementare în aplicație:
+  - Comunicarea între componente se realizează strict pe bază de evenimente 
+    asincrone și structuri de metadate clar specificate (ex: stream-uri de octeți, 
+    structuri de date de tip IP, flag-uri de protocol).
+  - Decuplare: Motorul de reguli consumă pachete într-un format 
+    standardizat de metadate, neavând nicio dependență față de modul în care 
+    este implementată captura (de exemplu, un modul scris în C/C++).
+  - Izolare la nivel de execuție: Fiecare componentă poate fi împachetată și 
+    rulată independent în containere (ex: Docker) sau mașini virtuale separate.
+
+
+3. PROIECTARE PENTRU GESTIUNEA ERORILOR
+• Definiție:
+  Sistemul este conceput astfel încât defectarea unei componente 
+  să nu ducă la prăbușirea întregului ansamblu.
+
+• Implementare în aplicație:
+  - Flux Asincron și Decuplat: Comunicarea unidirecțională bazată pe evenimente 
+    previne blocajele sincroane.
+  - Toleranță la avarii: Dacă serviciul de alertare devine indisponibil, Motorul de reguli nu se blochează în așteptarea unui răspuns, ci continuă analiza și identificarea amenințărilor de rețea.
+  - Tratare dedicată: Observabilitatea este tratată 
+    ca un microserviciu separat, asigurând trasabilitatea erorilor fără a încărca 
+    pipeline-ul principal de analiză.
+
+
+4. SCALABILITATE INDEPENDENTĂ
+• Definiție:
+  Microserviciile trebuie să poată fi scalate orizontal și replicate independent, 
+  în funcție de încărcarea specifică a fiecărui modul.
+
+• Implementare în aplicație:
+  - Datorită decuplării dintre modulul de captură, serviciul de stare și motorul 
+    de reguli, resursele pot fi alocate dinamic acolo unde este nevoie.
+  - Replicare selectivă: În eventualitatea unui atac masiv de tip DDoS (volum uriaș 
+    de trafic), se pot instanția (replica) zeci de instanțe ale Motorului de Regulă 
+    pe multiple noduri/VM-uri, fără a fi necesară multiplicarea întregului sistem 
+    (cum ar fi interfața de management sau logica de configurare).

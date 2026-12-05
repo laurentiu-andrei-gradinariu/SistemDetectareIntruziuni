@@ -1,0 +1,91 @@
+<mxfile host="app.diagrams.net">
+  <diagram name="Page-1" id="7ZjyDTgTxZjlkq__tPk_">
+    <mxGraphModel dx="1671" dy="1092" grid="0" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="0" pageScale="1" pageWidth="850" pageHeight="1100" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="mdee6loF3gbTDRbdI0yF-1" parent="1" style="shape=umlActor;html=1;verticalLabelPosition=bottom;verticalAlign=top;align=center;" value="Serviciul de Analiză" vertex="1">
+          <mxGeometry height="60" width="30" x="-128" y="259.5" as="geometry" />
+        </mxCell>
+        <mxCell id="mdee6loF3gbTDRbdI0yF-2" parent="1" style="shape=ellipse;html=1;strokeWidth=3;fontStyle=1;whiteSpace=wrap;align=center;perimeter=ellipsePerimeter;" value="Detectare intruziuni" vertex="1">
+          <mxGeometry height="47" width="150" x="111" y="266" as="geometry" />
+        </mxCell>
+        <mxCell id="mdee6loF3gbTDRbdI0yF-3" parent="1" style="shape=ellipse;html=1;strokeWidth=3;fontStyle=1;whiteSpace=wrap;align=center;perimeter=ellipsePerimeter;" value="Actualizare stare conexiune" vertex="1">
+          <mxGeometry height="47" width="150" x="387" y="266" as="geometry" />
+        </mxCell>
+        <mxCell id="mdee6loF3gbTDRbdI0yF-4" edge="1" parent="1" source="mdee6loF3gbTDRbdI0yF-1" style="edgeStyle=none;html=1;endArrow=none;verticalAlign=bottom;rounded=0;exitX=0.5;exitY=0.5;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="mdee6loF3gbTDRbdI0yF-2" value="">
+          <mxGeometry relative="1" width="160" as="geometry">
+            <mxPoint x="363" y="132" as="sourcePoint" />
+            <mxPoint x="523" y="132" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="mdee6loF3gbTDRbdI0yF-5" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;" value="Trimite metadate IP / TCP" vertex="1">
+          <mxGeometry height="18" width="144" x="-65" y="270" as="geometry" />
+        </mxCell>
+        <mxCell id="mdee6loF3gbTDRbdI0yF-6" edge="1" parent="1" source="mdee6loF3gbTDRbdI0yF-2" style="edgeStyle=none;html=1;endArrow=open;verticalAlign=bottom;dashed=1;labelBackgroundColor=none;rounded=0;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="mdee6loF3gbTDRbdI0yF-3" value="&amp;lt;&amp;lt;include&amp;gt;&amp;gt;">
+          <mxGeometry relative="1" width="160" as="geometry">
+            <mxPoint x="363" y="132" as="sourcePoint" />
+            <mxPoint x="523" y="132" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="mdee6loF3gbTDRbdI0yF-7" parent="1" style="shape=ellipse;html=1;strokeWidth=3;fontStyle=1;whiteSpace=wrap;align=center;perimeter=ellipsePerimeter;" value="&lt;div&gt;Evaluare Praguri Statistice&lt;/div&gt;&lt;div&gt;(Motor Reguli)&lt;/div&gt;" vertex="1">
+          <mxGeometry height="47" width="198" x="387" y="114" as="geometry" />
+        </mxCell>
+        <mxCell id="mdee6loF3gbTDRbdI0yF-8" edge="1" parent="1" source="mdee6loF3gbTDRbdI0yF-2" style="edgeStyle=none;html=1;endArrow=open;verticalAlign=bottom;dashed=1;labelBackgroundColor=none;rounded=0;exitX=1;exitY=0;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;" target="mdee6loF3gbTDRbdI0yF-7" value="&amp;lt;&amp;lt;include&amp;gt;&amp;gt;">
+          <mxGeometry relative="1" width="160" as="geometry">
+            <mxPoint x="363" y="132" as="sourcePoint" />
+            <mxPoint x="523" y="132" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="mdee6loF3gbTDRbdI0yF-9" parent="1" style="shape=ellipse;html=1;strokeWidth=3;fontStyle=1;whiteSpace=wrap;align=center;perimeter=ellipsePerimeter;" value="Detecție DoS" vertex="1">
+          <mxGeometry height="33" width="120" x="126" y="-33" as="geometry" />
+        </mxCell>
+        <mxCell id="mdee6loF3gbTDRbdI0yF-10" parent="1" style="shape=ellipse;html=1;strokeWidth=3;fontStyle=1;whiteSpace=wrap;align=center;perimeter=ellipsePerimeter;" value="Detecție ICMP Flood" vertex="1">
+          <mxGeometry height="33" width="145" x="101" y="34" as="geometry" />
+        </mxCell>
+        <mxCell id="mdee6loF3gbTDRbdI0yF-11" parent="1" style="shape=ellipse;html=1;strokeWidth=3;fontStyle=1;whiteSpace=wrap;align=center;perimeter=ellipsePerimeter;" value="Detecție Port Scan" vertex="1">
+          <mxGeometry height="33" width="145" x="101" y="99" as="geometry" />
+        </mxCell>
+        <mxCell id="mdee6loF3gbTDRbdI0yF-12" parent="1" style="shape=ellipse;html=1;strokeWidth=3;fontStyle=1;whiteSpace=wrap;align=center;perimeter=ellipsePerimeter;" value="Detecție SYN Flood" vertex="1">
+          <mxGeometry height="33" width="145" x="101" y="161" as="geometry" />
+        </mxCell>
+        <mxCell id="mdee6loF3gbTDRbdI0yF-14" edge="1" parent="1" source="mdee6loF3gbTDRbdI0yF-12" style="edgeStyle=none;html=1;endArrow=block;endFill=0;endSize=12;verticalAlign=bottom;rounded=0;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=1;entryDx=0;entryDy=0;" target="mdee6loF3gbTDRbdI0yF-7" value="">
+          <mxGeometry relative="1" width="160" as="geometry">
+            <mxPoint x="363" y="132" as="sourcePoint" />
+            <mxPoint x="523" y="132" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="mdee6loF3gbTDRbdI0yF-15" edge="1" parent="1" source="mdee6loF3gbTDRbdI0yF-11" style="edgeStyle=none;html=1;endArrow=block;endFill=0;endSize=12;verticalAlign=bottom;rounded=0;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="mdee6loF3gbTDRbdI0yF-7" value="">
+          <mxGeometry relative="1" width="160" as="geometry">
+            <mxPoint x="363" y="132" as="sourcePoint" />
+            <mxPoint x="523" y="132" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="mdee6loF3gbTDRbdI0yF-16" edge="1" parent="1" source="mdee6loF3gbTDRbdI0yF-10" style="edgeStyle=none;html=1;endArrow=block;endFill=0;endSize=12;verticalAlign=bottom;rounded=0;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0;entryDx=0;entryDy=0;" target="mdee6loF3gbTDRbdI0yF-7" value="">
+          <mxGeometry relative="1" width="160" as="geometry">
+            <mxPoint x="255" y="53" as="sourcePoint" />
+            <mxPoint x="396" y="75" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="mdee6loF3gbTDRbdI0yF-17" edge="1" parent="1" source="mdee6loF3gbTDRbdI0yF-9" style="edgeStyle=none;html=1;endArrow=block;endFill=0;endSize=12;verticalAlign=bottom;rounded=0;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="mdee6loF3gbTDRbdI0yF-7" value="">
+          <mxGeometry relative="1" width="160" as="geometry">
+            <mxPoint x="308" y="-13" as="sourcePoint" />
+            <mxPoint x="449" y="9" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="mdee6loF3gbTDRbdI0yF-18" parent="1" style="shape=umlActor;html=1;verticalLabelPosition=bottom;verticalAlign=top;align=center;direction=east;" value="Serviciul de Alertă" vertex="1">
+          <mxGeometry height="60" width="30" x="837" y="104" as="geometry" />
+        </mxCell>
+        <mxCell id="mdee6loF3gbTDRbdI0yF-19" edge="1" parent="1" source="mdee6loF3gbTDRbdI0yF-20" style="edgeStyle=none;html=1;endArrow=none;verticalAlign=bottom;rounded=0;entryX=0.5;entryY=0.5;entryDx=0;entryDy=0;entryPerimeter=0;exitX=0;exitY=1;exitDx=0;exitDy=0;" target="mdee6loF3gbTDRbdI0yF-18" value="">
+          <mxGeometry relative="1" width="160" as="geometry">
+            <mxPoint x="586.5" y="157.92000000000002" as="sourcePoint" />
+            <mxPoint x="758" y="137.09" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="mdee6loF3gbTDRbdI0yF-20" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;direction=east;" value="Declanșează dacă pragul este depășit" vertex="1">
+          <mxGeometry height="18" width="252" x="582" y="117.09" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

@@ -1,0 +1,120 @@
+<mxfile host="app.diagrams.net">
+  <diagram name="Arhitectura" id="d1">
+    <mxGraphModel dx="2049" dy="1024" grid="0" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="0" pageScale="1" pageWidth="1850" pageHeight="850" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="trafic" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fontSize=11;arcSize=20;" value="Trafic de rețea" vertex="1">
+          <mxGeometry height="28" width="88" x="22" y="226" as="geometry" />
+        </mxCell>
+        <mxCell id="captura" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fontSize=11;align=left;verticalAlign=top;arcSize=8;spacingLeft=8;spacingRight=6;spacingTop=3;" value="&lt;div style=&quot;text-align:center;padding-bottom:4px;border-bottom:1px solid #ccc&quot;&gt;Serviciul de captură a pachetelor&lt;/div&gt;&lt;div style=&quot;padding-top:6px&quot;&gt;- Conectare la subscriber&lt;/div&gt;&lt;div style=&quot;padding-top:4px&quot;&gt;- Interceptează pachetele&lt;/div&gt;" vertex="1">
+          <mxGeometry height="76" width="224" x="180" y="211" as="geometry" />
+        </mxCell>
+        <mxCell id="analiza" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fontSize=11;align=left;verticalAlign=top;arcSize=8;spacingLeft=8;spacingRight=6;spacingTop=3;" value="&lt;div style=&quot;text-align:center;padding-bottom:4px;border-bottom:1px solid #ccc&quot;&gt;Serviciul de analiză a pachetelor&lt;/div&gt;&lt;div style=&quot;padding-top:8px&quot;&gt;- Conectare la subscriber&lt;/div&gt;&lt;div style=&quot;padding-top:8px&quot;&gt;- Decapsularea pachetelor pe niveluri de protocol (Eth -&amp;gt; IP -&amp;gt; TCP)&lt;/div&gt;&lt;div style=&quot;padding-top:8px&quot;&gt;- Conversia ordinii octeților&lt;/div&gt;" vertex="1">
+          <mxGeometry height="130" width="293" x="727" y="14" as="geometry" />
+        </mxCell>
+        <mxCell id="broker" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fontSize=11;align=left;verticalAlign=top;arcSize=8;spacingLeft=8;spacingRight=6;spacingTop=3;" value="&lt;div style=&quot;text-align:center;padding-bottom:4px;border-bottom:1px solid #ccc&quot;&gt;Broker de mesaje&lt;/div&gt;&lt;div style=&quot;padding-top:6px&quot;&gt;- Gestionare topic-uri&lt;/div&gt;&lt;div style=&quot;padding-top:4px&quot;&gt;- Înregistrează subscriber&lt;/div&gt;" vertex="1">
+          <mxGeometry height="76" width="224" x="761" y="334" as="geometry" />
+        </mxCell>
+        <mxCell id="gestionare" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fontSize=11;align=left;verticalAlign=top;arcSize=8;spacingLeft=8;spacingRight=6;spacingTop=3;" value="&lt;div style=&quot;text-align:center;padding-bottom:4px;border-bottom:1px solid #ccc&quot;&gt;Serviciul de gestionare a stării conexiunii&lt;/div&gt;&lt;div style=&quot;padding-top:6px&quot;&gt;- Gestionează conexiunile active&lt;/div&gt;&lt;div style=&quot;padding-top:6px&quot;&gt;- Execută FSM-ul pentru urmărirea stării conexiunilor TCP&lt;/div&gt;&lt;div style=&quot;padding-top:6px&quot;&gt;- Conectare la subscriber&lt;/div&gt;" vertex="1">
+          <mxGeometry height="129" width="293" x="1411" y="123" as="geometry" />
+        </mxCell>
+        <mxCell id="motor" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fontSize=11;align=left;verticalAlign=top;arcSize=8;spacingLeft=8;spacingRight=6;spacingTop=3;" value="&lt;div style=&quot;text-align:center;padding-bottom:4px;border-bottom:1px solid #ccc&quot;&gt;Motorul de reguli&lt;/div&gt;&lt;div style=&quot;padding-top:8px&quot;&gt;- Clasifică tipul de atac (Flood / Scan / DOS)&lt;/div&gt;&lt;div style=&quot;padding-top:8px&quot;&gt;- Verifică depășirea pragurilor prestabilite&lt;/div&gt;&lt;div style=&quot;padding-top:8px&quot;&gt;- Conectare la subscriber&lt;/div&gt;" vertex="1">
+          <mxGeometry height="130" width="293" x="1430" y="379" as="geometry" />
+        </mxCell>
+        <mxCell id="config" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fontSize=11;align=left;verticalAlign=top;arcSize=8;spacingLeft=8;spacingRight=6;spacingTop=3;" value="&lt;div style=&quot;text-align:center;padding-bottom:4px;border-bottom:1px solid #ccc&quot;&gt;Serviciul de configurare&lt;/div&gt;&lt;div style=&quot;padding-top:8px&quot;&gt;- Expune interfața pentru administrator&lt;/div&gt;&lt;div style=&quot;padding-top:6px&quot;&gt;- Execută pornirea / oprirea și actualizarea regulilor&lt;/div&gt;" vertex="1">
+          <mxGeometry height="96" width="293" x="159" y="529" as="geometry" />
+        </mxCell>
+        <mxCell id="persist" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fontSize=11;align=left;verticalAlign=top;arcSize=8;spacingLeft=8;spacingRight=6;spacingTop=3;" value="&lt;div style=&quot;text-align:center;padding-bottom:4px;border-bottom:1px solid #ccc&quot;&gt;Serviciul de Persistență&lt;/div&gt;&lt;div style=&quot;padding-top:4px&quot;&gt;- Stochează alertele și jurnalele&lt;/div&gt;&lt;div style=&quot;padding-top:2px&quot;&gt;&amp;nbsp;- Conectare la broker&lt;/div&gt;" vertex="1">
+          <mxGeometry height="64" width="224" x="622" y="590" as="geometry" />
+        </mxCell>
+        <mxCell id="alerta" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fontSize=11;align=left;verticalAlign=top;arcSize=8;spacingLeft=8;spacingRight=6;spacingTop=3;" value="&lt;div style=&quot;text-align:center;padding-bottom:4px;border-bottom:1px solid #ccc&quot;&gt;Serviciul de alertă&lt;/div&gt;&lt;div style=&quot;padding-top:8px&quot;&gt;- Conectare la subscriber&lt;/div&gt;&lt;div style=&quot;padding-top:8px&quot;&gt;- Formatează jurnalele (JSON / log)&lt;/div&gt;&lt;div style=&quot;padding-top:8px&quot;&gt;- Transmite notificările&lt;/div&gt;" vertex="1">
+          <mxGeometry height="129" width="293" x="1090" y="621" as="geometry" />
+        </mxCell>
+        <mxCell id="e1" edge="1" parent="1" source="trafic" style="edgeStyle=orthogonalEdgeStyle;curved=1;html=1;endArrow=classic;endFill=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="captura">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e2" edge="1" parent="1" source="config" style="html=1;endArrow=classic;endFill=1;fontSize=11;labelBackgroundColor=#ffffff;exitX=0.25;exitY=0;exitDx=0;exitDy=0;entryX=0.23;entryY=1;entryDx=0;entryDy=0;" target="captura" value="Configurare / pornire / oprire">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e3" edge="1" parent="1" source="captura" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=classic;endFill=1;fontSize=11;labelBackgroundColor=#ffffff;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0;entryY=0.47;entryDx=0;entryDy=0;" target="broker" value="Topic: stream de octeți">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="291" y="370" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e4" edge="1" parent="1" source="captura" style="curved=1;html=1;endArrow=classic;endFill=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.76;entryDx=0;entryDy=0;" target="broker">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="575" y="249" />
+              <mxPoint x="590" y="385" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e5" edge="1" parent="1" source="analiza" style="curved=1;html=1;endArrow=classic;endFill=1;exitX=0;exitY=0.37;exitDx=0;exitDy=0;entryX=0;entryY=0.85;entryDx=0;entryDy=0;" target="broker">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="660" y="75" />
+              <mxPoint x="650" y="300" />
+              <mxPoint x="720" y="400" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e6" edge="1" parent="1" source="analiza" style="html=1;endArrow=classic;endFill=1;fontSize=11;labelBackgroundColor=#ffffff;exitX=0.25;exitY=1;exitDx=0;exitDy=0;entryX=0.24;entryY=0;entryDx=0;entryDy=0;" target="broker" value="Topic: metadate">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e7" edge="1" parent="1" source="broker" style="html=1;endArrow=classic;endFill=1;fontSize=11;labelBackgroundColor=#ffffff;exitX=0.75;exitY=0;exitDx=0;exitDy=0;entryX=0.77;entryY=1;entryDx=0;entryDy=0;" target="analiza" value="Consumă: pachetele brute">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e8" edge="1" parent="1" source="broker" style="html=1;endArrow=classic;endFill=1;fontSize=11;labelBackgroundColor=#ffffff;exitX=1;exitY=0.05;exitDx=0;exitDy=0;entryX=0;entryY=0.25;entryDx=0;entryDy=0;" target="gestionare" value="Consumă: metadate">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e9" edge="1" parent="1" source="gestionare" style="html=1;endArrow=classic;endFill=1;fontSize=11;labelBackgroundColor=#ffffff;exitX=0;exitY=0.54;exitDx=0;exitDy=0;entryX=1;entryY=0.45;entryDx=0;entryDy=0;" target="broker" value="Topic: Stare coenxiune">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e10" edge="1" parent="1" source="gestionare" style="html=1;endArrow=classic;endFill=1;exitX=0;exitY=0.88;exitDx=0;exitDy=0;entryX=1;entryY=0.67;entryDx=0;entryDy=0;" target="broker">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e11" edge="1" parent="1" source="broker" style="html=1;endArrow=classic;endFill=1;fontSize=11;labelBackgroundColor=#ffffff;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.27;entryDx=0;entryDy=0;" target="motor" value="Consumă: stări">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e12" edge="1" parent="1" source="motor" style="html=1;endArrow=classic;endFill=1;fontSize=11;labelBackgroundColor=#ffffff;exitX=0;exitY=0.37;exitDx=0;exitDy=0;entryX=1;entryY=0.71;entryDx=0;entryDy=0;" target="broker" value="Topic: Alerte valide">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e13" edge="1" parent="1" source="motor" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=classic;endFill=1;exitX=0;exitY=0.87;exitDx=0;exitDy=0;entryX=0.75;entryY=1;entryDx=0;entryDy=0;" target="broker">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e14" edge="1" parent="1" source="broker" style="html=1;endArrow=classic;endFill=1;fontSize=11;labelBackgroundColor=#ffffff;exitX=1;exitY=0.8;exitDx=0;exitDy=0;entryX=0.75;entryY=0;entryDx=0;entryDy=0;" target="alerta" value="Consumă: Alerte">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e15" edge="1" parent="1" source="alerta" style="html=1;endArrow=classic;endFill=1;fontSize=11;labelBackgroundColor=#ffffff;exitX=0;exitY=0;exitDx=0;exitDy=0;entryX=1;entryY=0.8;entryDx=0;entryDy=0;" target="broker" value="Topic: Jurnale (JSON / log)">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e16" edge="1" parent="1" source="alerta" style="curved=1;html=1;endArrow=classic;endFill=1;exitX=0;exitY=0.36;exitDx=0;exitDy=0;entryX=0.51;entryY=1;entryDx=0;entryDy=0;" target="broker">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="900" y="660" />
+              <mxPoint x="875" y="520" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e17" edge="1" parent="1" source="persist" style="html=1;endArrow=classic;endFill=1;startArrow=classic;startFill=1;fontSize=11;labelBackgroundColor=#ffffff;exitX=0.26;exitY=0;exitDx=0;exitDy=0;entryX=0;entryY=0.8;entryDx=0;entryDy=0;" target="broker" value="Consumă: Alerte">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e18" edge="1" parent="1" source="persist" style="curved=1;html=1;endArrow=classic;endFill=1;exitX=1;exitY=0.78;exitDx=0;exitDy=0;entryX=0.25;entryY=1;entryDx=0;entryDy=0;" target="broker">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="868" y="600" />
+              <mxPoint x="868" y="520" />
+              <mxPoint x="818" y="520" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e19" edge="1" parent="1" source="config" style="html=1;endArrow=classic;endFill=1;exitX=1;exitY=0.4;exitDx=0;exitDy=0;entryX=0;entryY=0.12;entryDx=0;entryDy=0;" target="persist">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
