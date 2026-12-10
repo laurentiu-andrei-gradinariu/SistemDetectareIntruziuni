@@ -32,7 +32,21 @@ class Producer:
             self.producer = None
 
 
-def create_alert_consumer(bootstrap_servers: str = "localhost:9092", topic: str = "jurnale") -> KafkaConsumer:
+def create_packet_metadata_consumer(
+    bootstrap_servers: str = "localhost:9092", topic: str = "packet-metadata"
+) -> KafkaConsumer:
+    return KafkaConsumer(
+        topic,
+        bootstrap_servers=bootstrap_servers,
+        group_id=f"group-wireshark-{uuid.uuid4().hex[:8]}",
+        auto_offset_reset="latest",
+        enable_auto_commit=False,
+        value_deserializer=lambda m: json.loads(m.decode("utf-8")),
+    )
+
+def create_alert_consumer(
+    bootstrap_servers: str = "localhost:9092", topic: str = "jurnale"
+) -> KafkaConsumer:
     return KafkaConsumer(
         topic,
         bootstrap_servers=bootstrap_servers,

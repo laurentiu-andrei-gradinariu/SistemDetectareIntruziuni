@@ -1,4 +1,5 @@
 #include <stdio.h>
+#include <stdlib.h>
 #include <signal.h>
 
 #include "consumer.h"
@@ -7,14 +8,20 @@
 
 int main(void)
 {
-    kafka_consumer_t *kc = consumer_init("localhost:9092", "grup", "raw-packets");
+    const char* brokers = getenv("KAFKA_BOOTSTRAP_SERVERS");
+    if (!brokers)
+    {
+        brokers = "localhost:9092";
+    }
+
+    kafka_consumer_t *kc = consumer_init(brokers, "grup", "raw-packets");
     if (!kc)
     {
         fprintf(stderr, "Nu s-a putut initializa consumer-ul\n");
         return 1;
     }
 
-    metadata_publisher *pub = publisher_init("localhost:9092", "packet-metadata");
+    metadata_publisher *pub = publisher_init(brokers, "packet-metadata");
     if (!pub)
     {
         fprintf(stderr, "Nu s-a putut initializa publisher-ul\n");
@@ -36,15 +43,7 @@ int main(void)
             int parse_res = parse_packet((const unsigned char *)msg->payload, msg->len, &metadata);
             if (parse_res == 0)
             {
-                int pub_res = publisher_send_metadata(pub, &metadata);
-                if (pub_res == 0)
-                {
-                    printf("PROCESAT si TRIMIS: %s:%u -> %s:%u\t\t Protocol: %u\n",
-                        metadata.src_ip, metadata.src_port,
-                        metadata.dst_ip, metadata.dst_port,
-                        metadata.protocol
-                    );
-                }
+                publisher_send_metadata(pub, &metadata);
             }
         }
         rd_kafka_message_destroy(msg);

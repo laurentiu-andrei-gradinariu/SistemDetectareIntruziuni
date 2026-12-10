@@ -1,4 +1,5 @@
 #include <stdio.h>
+#include <stdlib.h>
 #include <signal.h>
 #include <string.h>
 #include <pcap.h>
@@ -9,7 +10,7 @@
 
 static pcap_t *g_pack = NULL;
 static volatile sig_atomic_t g_running = 1;
-volatile sig_atomic_t g_paused = 0;
+volatile sig_atomic_t g_paused = 1;
 
 static void sig_handler(int sig)
 {
@@ -24,7 +25,7 @@ static void sig_handler(int sig)
 static int json_get_str(const char *json, const char *key, char *out, size_t max_len)
 {
     char search[64];
-    snprintf(search, sizeof(search), "\%s\"", key);
+    snprintf(search, sizeof(search), "\"%s\"", key);
     const char *p = strstr(json, search);
     if (!p)
     {
@@ -51,13 +52,18 @@ static int json_get_str(const char *json, const char *key, char *out, size_t max
     return 1;
 }
 
-// [NOU] Thread secundar care asculta comenzile din ServiciuConfigurare
 static void *control_listener(void *arg)
 {
     (void)arg;
+    const char *brokers = getenv("KAFKA_BOOTSTRAP_SERVERS");
+    if (!brokers)
+    {
+        brokers = "localhost:9092";
+    }
+
     char errstr[512];
     rd_kafka_conf_t *conf = rd_kafka_conf_new();
-    rd_kafka_conf_set(conf, "bootstrap.servers", "localhost:9092", errstr, sizeof(errstr));
+    rd_kafka_conf_set(conf, "bootstrap.servers", brokers, errstr, sizeof(errstr));
     rd_kafka_conf_set(conf, "group.id", "grup-control-captura", errstr, sizeof(errstr));
     rd_kafka_conf_set(conf, "auto.offset.reset", "latest", errstr, sizeof(errstr));
 
@@ -145,10 +151,16 @@ int main(void)
     char errbuf[PCAP_ERRBUF_SIZE];
     char target[256];
 
+    const char *brokers = getenv("KAFKA_BOOTSTRAP_SERVERS");
+    if (!brokers)
+    {
+        brokers = "localhost:9092";
+    }
+
     rd_kafka_conf_t *conf = rd_kafka_conf_new();
     char errstr[512];
 
-    if (rd_kafka_conf_set(conf, "bootstrap.servers", "localhost:9092", errstr, sizeof(errstr)) != RD_KAFKA_CONF_OK)
+    if (rd_kafka_conf_set(conf, "bootstrap.servers", brokers, errstr, sizeof(errstr)) != RD_KAFKA_CONF_OK)
     {
         fprintf(stderr, "Eroare la configurarea Kafka: %s!\n", errstr);
         rd_kafka_conf_destroy(conf);
@@ -194,13 +206,21 @@ int main(void)
         printf("\n");
     }
 
-    printf("\nIntroduceti numele interfetei dorite: ");
-    if (scanf("%255s", target) != 1)
+    const char *env_iface = getenv("CAPTURE_INTERFACE");
+    if (env_iface != NULL && env_iface[0] != '\0')
     {
-        fprintf(stderr, "Eroare la citire!\n");
-        pcap_freealldevs(alldevs);
-        rd_kafka_destroy(producer);
-        return 1;
+        snprintf(target, sizeof(target), "%s", env_iface);
+    }
+    else
+    {
+        printf("\nIntroduceti numele interfetei dorite: ");
+        if (scanf("%255s", target) != 1)
+        {
+            fprintf(stderr, "Eroare la citire!\n");
+            pcap_freealldevs(alldevs);
+            rd_kafka_destroy(producer);
+            return 1;
+        }
     }
 
     pcap_if_t *selected = NULL;
@@ -232,7 +252,7 @@ int main(void)
     pcap_freealldevs(alldevs);
 
     struct bpf_program fp;
-    char filter_exp[] = "not (tcp port 9092)";
+    char filter_exp[] = "not (tcp port 9092 or tcp port 29092)";
     if (pcap_compile(g_pack, &fp, filter_exp, 1, PCAP_NETMASK_UNKNOWN) == -1)
     {
         fprintf(stderr, "Avertisment: Nu s-a putut compila filtrul BPF (%s): %s\n", filter_exp, pcap_geterr(g_pack));

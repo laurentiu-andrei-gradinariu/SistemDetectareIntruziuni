@@ -5,7 +5,7 @@ from typing import Any, Callable, Dict, List
 from kafka.errors import KafkaError
 from matplotlib.backends.backend_qtagg import FigureCanvasQTAgg
 from matplotlib.figure import Figure
-from PyQt6.QtCore import QThread, pyqtSignal
+from PyQt6.QtCore import Qt, QThread, pyqtSignal
 from PyQt6.QtGui import QColor
 from PyQt6.QtWidgets import (
     QComboBox,
@@ -19,12 +19,38 @@ from PyQt6.QtWidgets import (
     QVBoxLayout,
     QWidget,
 )
-from PyQt6.QtCore import Qt
 from kafka_client import create_alert_consumer
 
 
-ATTACK_TYPES = ["LAND_ATTACK", "SYN_FLOOD", "PORT_SCAN", "ACK_FLOOD", "RST_STORM"]
-ATTACK_COLORS = ["#dc2626", "#ea580c", "#2563eb", "#d97706", "#7c3aed"]
+ATTACK_TYPES = [
+    "LAND_ATTACK",
+    "SYN_FLOOD",
+    "DDOS_SYN_TARGET",
+    "PORT_SCAN",
+    "BRUTE_FORCE_PORT",
+    "XMAS_SCAN",
+    "NULL_SCAN",
+    "FIN_SCAN",
+    "ACK_FLOOD",
+    "RST_STORM",
+    "FIN_FLOOD",
+    "INVALID_TCP_STATE",
+]
+
+ATTACK_COLORS = [
+    "#7f1d1d",
+    "#dc2626",
+    "#991b1b",
+    "#2563eb",
+    "#7c3aed",
+    "#0891b2",
+    "#0d9488",
+    "#0284c7",
+    "#ea580c",
+    "#d97706",
+    "#ca8a04",
+    "#4b5563",
+]
 
 
 class AlertListenerThread(QThread):
@@ -75,7 +101,6 @@ class AlertsTab(QWidget):
     def _build_ui(self) -> None:
         layout = QVBoxLayout(self)
 
-        # Bara de controale sus
         top_bar = QHBoxLayout()
         self.toggle_btn = QPushButton("Pornește Monitorizarea")
         self.toggle_btn.clicked.connect(self._toggle_monitoring)
@@ -97,23 +122,22 @@ class AlertsTab(QWidget):
         top_bar.addWidget(self.total_label)
         layout.addLayout(top_bar)
 
-        # Splitter vertical: Sus = Grafic distributie, Jos = Tabel live
         splitter = QSplitter(Qt.Orientation.Vertical)
 
-        self.figure = Figure(figsize=(8, 2.8), dpi=100)
+        self.figure = Figure(figsize=(9, 3.0), dpi=100)
         self.ax = self.figure.add_subplot(111)
         self.canvas = FigureCanvasQTAgg(self.figure)
         splitter.addWidget(self.canvas)
 
-        self.table = QTableWidget(0, 5)
+        self.table = QTableWidget(0, 6)
         self.table.setHorizontalHeaderLabels(
-            ["Timestamp", "Tip Atac", "IP Sursă", "Valoare Măsurată", "Prag / Fereastră"]
+            ["Timestamp", "Tip Atac", "IP Sursă", "Țintă (IP:Port)", "Valoare Măsurată", "Prag / Fereastră"]
         )
         self.table.horizontalHeader().setSectionResizeMode(QHeaderView.ResizeMode.Stretch)
         self.table.setEditTriggers(QTableWidget.EditTrigger.NoEditTriggers)
         splitter.addWidget(self.table)
 
-        splitter.setSizes([240, 320])
+        splitter.setSizes([260, 320])
         layout.addWidget(splitter, 1)
 
     def _toggle_monitoring(self) -> None:
@@ -160,22 +184,23 @@ class AlertsTab(QWidget):
         self.total_label.setText(f"Total alerte: {len(visible_alerts)}")
         self.table.setRowCount(0)
 
-        badge_colors = {
-            "LAND_ATTACK": "#7f1d1d",
-            "SYN_FLOOD": "#991b1b",
-            "ACK_FLOOD": "#9a3412",
-            "RST_STORM": "#854d0e",
-            "PORT_SCAN": "#1e3a8a",
-        }
+        color_map = dict(zip(ATTACK_TYPES, ATTACK_COLORS))
 
         for row_idx, alert in enumerate(visible_alerts):
             self.table.insertRow(row_idx)
             atype = str(alert.get("type", "NECUNOSCUT"))
-            measured = (
-                f"{alert['unique_ports']} porturi"
-                if "unique_ports" in alert
-                else (f"{alert['count']} pachete" if "count" in alert else "-")
-            )
+
+            ip_dst = alert.get("ip_dst", "")
+            port_dst = alert.get("port_dst", "")
+            target_str = f"{ip_dst}:{port_dst}" if ip_dst and port_dst else (str(ip_dst) if ip_dst else "-")
+
+            if "unique_ports" in alert:
+                measured = f"{alert['unique_ports']} porturi"
+            elif "count" in alert:
+                measured = f"{alert['count']} pachete"
+            else:
+                measured = str(alert.get("details", "1 pachet"))
+
             threshold_str = (
                 f"{alert.get('threshold', '-')} / {alert.get('window_sec', '-')} s"
                 if "threshold" in alert
@@ -186,23 +211,24 @@ class AlertsTab(QWidget):
                 str(alert.get("timestamp", "")),
                 atype,
                 str(alert.get("ip_src", "")),
+                target_str,
                 measured,
                 threshold_str,
             ]
             for col_idx, val in enumerate(values):
                 item = QTableWidgetItem(val)
-                if col_idx == 1 and atype in badge_colors:
-                    item.setBackground(QColor(badge_colors[atype]))
+                if col_idx == 1 and atype in color_map:
+                    item.setBackground(QColor(color_map[atype]))
                     item.setForeground(QColor("#ffffff"))
                 self.table.setItem(row_idx, col_idx, item)
 
     def _update_chart(self) -> None:
         self.ax.clear()
         counts = [self.attack_counts.get(cat, 0) for cat in ATTACK_TYPES]
-        bars = self.ax.bar(ATTACK_TYPES, counts, color=ATTACK_COLORS, width=0.5)
+        bars = self.ax.bar(ATTACK_TYPES, counts, color=ATTACK_COLORS, width=0.55)
         self.ax.set_title("Distribuția Atacurilor Detectate (Live)", fontsize=10, fontweight="bold")
         self.ax.set_ylabel("Număr alerte", fontsize=9)
-        self.ax.tick_params(axis="x", labelsize=8)
+        self.ax.tick_params(axis="x", rotation=22, labelsize=7.5)
         self.ax.set_ylim(0, max(max(counts) + 2, 5))
 
         for bar in bars:

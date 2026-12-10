@@ -1,0 +1,57 @@
+services:
+  serviciu-captura:
+    build:
+      context: ./ServiciuCaptura
+      dockerfile: dockerfile
+    container_name: serviciu-captura
+    environment:
+      KAFKA_BOOTSTRAP_SERVERS: broker:29092
+      CAPTURE_INTERFACE: ${CAPTURE_INTERFACE:-eth0}
+    cap_add:
+      - NET_RAW
+      - NET_ADMIN
+    restart: unless-stopped
+
+  serviciu-analiza:
+    build:
+      context: ./ServiciuAnaliza
+      dockerfile: dockerfile
+    container_name: serviciu-analiza
+    environment:
+      KAFKA_BOOTSTRAP_SERVERS: broker:29092
+    restart: unless-stopped
+
+  serviciu-gestiune-stari:
+    build:
+      context: ./ServiciuGestiuneStari
+      dockerfile: dockerfile
+    container_name: serviciu-gestiune-stari
+    environment:
+      KAFKA_BOOTSTRAP_SERVERS: broker:29092
+    restart: unless-stopped
+
+  serviciu-reguli:
+    build:
+      context: ./ServiciuReguli
+      dockerfile: dockerfile
+    container_name: serviciu-reguli
+    environment:
+      KAFKA_BOOTSTRAP_SERVERS: broker:29092
+    restart: unless-stopped
+
+  serviciu-alerta:
+    build:
+      context: ./ServiciuAlerta
+      dockerfile: dockerfile
+    container_name: serviciu-alerta
+    environment:
+      KAFKA_BOOTSTRAP_SERVERS: broker:29092
+      ALERT_LOG_FILE: /app/logs/alerts.log
+    volumes:
+      - ./logs:/app/logs
+    restart: unless-stopped
+
+networks:
+  default:
+    name: kafka_default
+    external: true

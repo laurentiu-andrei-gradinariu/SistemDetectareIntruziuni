@@ -10,9 +10,15 @@
 
 int main(void)
 {
-    kafka_consumer_t *kc = consumer_init("localhost:9092", "grup-c-fsm", "packet-metadata");
+    const char *brokers = getenv("KAFKA_BOOTSTRAP_SERVERS");
+    if (!brokers)
+    {
+        brokers = "localhost:9092";
+    }
+
+    kafka_consumer_t *kc = consumer_init(brokers, "grup-c-fsm", "packet-metadata");
     hash_table *ht = init();
-    state_publisher *pub = publisher_init("localhost:9092", "stare-conexiune");
+    state_publisher *pub = publisher_init(brokers, "stare-conexiune");
 
     if (!kc || !ht || !pub)
     {

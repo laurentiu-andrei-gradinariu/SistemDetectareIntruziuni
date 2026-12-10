@@ -29,8 +29,8 @@ class CaptureTab(QWidget):
         ctrl_group = QGroupBox("Control captură")
         form_layout = QFormLayout(ctrl_group)
 
-        self.bpf_input = QLineEdit("not (tcp port 9092)")
-        self.bpf_input.setPlaceholderText("ex: not (tcp port 9092)")
+        self.bpf_input = QLineEdit("not (tcp port 9092 or tcp port 29092)")
+        self.bpf_input.setPlaceholderText("ex: not (tcp port 9092 or tcp port 29092)")
         form_layout.addRow("Filtru BPF (anti-buclă):", self.bpf_input)
 
         btn_layout = QHBoxLayout()

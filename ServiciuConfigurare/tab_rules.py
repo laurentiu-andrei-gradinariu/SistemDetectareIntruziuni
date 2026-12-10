@@ -34,6 +34,9 @@ class RulesTab(QWidget):
         self.port_spin = self._create_int_spin(default=20, minimum=1, maximum=65535)
         self.ack_spin = self._create_int_spin(default=40, minimum=1, maximum=100000)
         self.rst_spin = self._create_int_spin(default=30, minimum=1, maximum=100000)
+        self.fin_spin = self._create_int_spin(default=40, minimum=1, maximum=100000)
+        self.brute_spin = self._create_int_spin(default=15, minimum=1, maximum=10000)
+        self.ddos_spin = self._create_int_spin(default=150, minimum=1, maximum=500000)
 
         self.window_spin = QDoubleSpinBox()
         self.window_spin.setRange(0.5, 3600.0)
@@ -44,9 +47,12 @@ class RulesTab(QWidget):
         self.window_spin.valueChanged.connect(self._update_preview)
 
         form_layout.addRow("SYN Flood (pachete):", self.syn_spin)
+        form_layout.addRow("DDoS SYN TARGET (pachete / tinta):", self.ddos_spin)
         form_layout.addRow("Port Scan (porturi unice):", self.port_spin)
+        form_layout.addRow("Brute-Force Port (Incercari / Port)", self.brute_spin)
         form_layout.addRow("ACK Flood (pachete):", self.ack_spin)
         form_layout.addRow("RST Storm (pachete):", self.rst_spin)
+        form_layout.addRow("FIN Flood (pachete):", self.fin_spin)
         form_layout.addRow("Fereastră glisantă:", self.window_spin)
 
         btn_layout = QHBoxLayout()
@@ -80,6 +86,9 @@ class RulesTab(QWidget):
             "port_scan_threshold": self.port_spin.value(),
             "ack_flood_threshold": self.ack_spin.value(),
             "rst_storm_threshold": self.rst_spin.value(),
+            "fin_flood_threshold": self.fin_spin.value(),
+            "brute_force_threshold": self.brute_spin.value(),
+            "ddos_syn_target_threshold": self.ddos_spin.value(),
             "time_window": round(self.window_spin.value(), 2),
         }
 
@@ -91,6 +100,9 @@ class RulesTab(QWidget):
         self.port_spin.setValue(20)
         self.ack_spin.setValue(40)
         self.rst_spin.setValue(30)
+        self.fin_spin.setValue(40)
+        self.brute_spin.setValue(15)
+        self.ddos_spin.setValue(150)
         self.window_spin.setValue(5.0)
         self.set_status("Valorile implicite au fost restaurate în formular.")
 

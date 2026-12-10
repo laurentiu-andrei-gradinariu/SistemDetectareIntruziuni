@@ -11,6 +11,7 @@ from kafka_client import Producer
 from tab_rules import RulesTab
 from tab_capture import CaptureTab
 from tab_alerts import AlertsTab
+from tab_packets import PacketsTab
 
 
 class MainWindow(QMainWindow):
@@ -43,8 +44,14 @@ class MainWindow(QMainWindow):
         self.alerts_tab = AlertsTab(self.bootstrap_servers, self.status_bar.showMessage)
         self.tabs.addTab(self.alerts_tab, "Monitor Alerte")
 
+        self.packets_tab = PacketsTab(
+            self.bootstrap_servers, self.status_bar.showMessage, topic="packet-metadata"
+        )
+        self.tabs.addTab(self.packets_tab, "Monitor Pachete")
+
     def closeEvent(self, event) -> None:
         self.alerts_tab.stop_monitoring()
+        self.packets_tab.stop_capture()
         self.producer.close()
         super().closeEvent(event)
 

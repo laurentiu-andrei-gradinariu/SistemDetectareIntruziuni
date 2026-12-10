@@ -2,12 +2,14 @@ import json
 from config import RuleConfig
 from rules import RuleEngine
 from kafka_config import KafkaConfig
+import os
 
 def main():
     config = RuleConfig()
     rule_engine = RuleEngine(config)
 
-    kafka = KafkaConfig(bootstrap_servers = "localhost:9092")
+    bootstrap = os.getenv("KAFKA_BOOTSTRAP_SERVERS", "localhost:9092")
+    kafka = KafkaConfig(bootstrap_servers=bootstrap)
     kafka.init_consumer(
         topics = ["stare-conexiune", "config-reguli"],
         group_id = "group-rules"
